@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  SEED: "15"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+      - name: Install Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the tools
+        run: pip install pytest ruff
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest -q
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+      - name: Build the image
+        run: |
+          printf 'FROM python:3.12-slim\nCOPY fleet.py /app/fleet.py\nWORKDIR /app\n' > Dockerfile
+          docker build -t bytown-ci:seed-$SEED .
+      - name: Run the image
+        run: docker run --rm bytown-ci:seed-$SEED python -c "import fleet; print(fleet.mgmt_port(3))"
