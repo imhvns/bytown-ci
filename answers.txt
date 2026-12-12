@@ -1,0 +1,5 @@
+Q1: The package job uses needs: test so it only runs after both Python test jobs succeed. If either test fails, the package job is skipped.
+
+Q2: Continuous Delivery keeps software ready for release, while Continuous Deployment automatically releases successful changes to production.
+
+Q3: Jenkins is self-hosted and requires managing its own server, while GitHub Actions is integrated into GitHub. A company may choose Jenkins for greater control and customization.

@@ -1,0 +1,93 @@
+Started by user Hans
+Obtained Jenkinsfile from git https://github.com/imhvns/bytown-ci.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /Users/hanssp/.jenkins/workspace/bytown-ci
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/imhvns/bytown-ci.git
+ > git init /Users/hanssp/.jenkins/workspace/bytown-ci # timeout=10
+Fetching upstream changes from https://github.com/imhvns/bytown-ci.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.54.0 (Apple Git-157)'
+ > git fetch --tags --force --progress -- https://github.com/imhvns/bytown-ci.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/imhvns/bytown-ci.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 0baff3426cbfcfee19f1a4b5af15763a95a42001 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 0baff3426cbfcfee19f1a4b5af15763a95a42001 # timeout=10
+Commit message: "Add Jenkins declarative pipeline"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Test seed 15)
+[Pipeline] echo
+Running Jenkins pipeline with SEED=15
+[Pipeline] sh
++ python3 -m venv .venv
+[Pipeline] sh
++ .venv/bin/pip install pytest ruff
+Collecting pytest
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting ruff
+  Using cached ruff-0.17.7-py3-none-macosx_11_0_arm64.whl.metadata (20 kB)
+Collecting iniconfig>=2 (from pytest)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached ruff-0.17.7-py3-none-macosx_11_0_arm64.whl (9.6 MB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Installing collected packages: ruff, pygments, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 ruff-0.17.7
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /Users/hanssp/.jenkins/workspace/bytown-ci/.venv/bin/python3.15 -m pip install --upgrade pip
+[Pipeline] sh
++ .venv/bin/ruff check .
+All checks passed!
+[Pipeline] sh
++ .venv/bin/pytest -q
+.....                                                                    [100%]
+5 passed in 0.00s
+[Pipeline] sh
++ .venv/bin/python -c 'from fleet import mgmt_port; print(mgmt_port(3))'
+9153
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+Jenkins pipeline completed for seed 15
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+
